@@ -20,65 +20,49 @@
   #target {
     display: none;
     position: absolute;
-    top: 15%;
-    right: 8%;
-    max-width: 280px;
-    border: 2px solid red;
-    filter: grayscale(100%);
+    top: 20%;
+    right: 10%;
+    max-width: 300px;
   }
   .blink {
-    animation: blink 1s step-start infinite;
+    animation: blink 0.5s infinite;
   }
   @keyframes blink {
-    50% { opacity: 0; }
-  }
-  #final {
-    display: none;
-    position: absolute;
-    top: 70%;
-    width: 100%;
-    text-align: center;
-    font-size: 2rem;
-    color: red;
+    0%, 50%, 100% { opacity: 1; }
+    25%, 75% { opacity: 0; }
   }
 </style>
 </head>
 <body>
 <div id="terminal"></div>
 <img id="target" src="target.jpg">
-<div id="final">😂 Relax — you got pranked.</div>
-
 <script>
 const lines = [
-  'Connecting to remote host...',
-  'Identity trace started...',
-  'TARGET IDENTIFIED',
-  'Extracting employee records...',
-  'Camera access enabled...',
-  'Network override complete...',
-  'Uploading confidential files...'
+  '⚠ WARNING: SYSTEM BREACH DETECTED',
+  'Accessing personnel records...',
+  'Identity confirmed: TARGET IDENTIFIED',
+  'Downloading files...',
+  'Bypassing firewall...',
+  'Encrypting all data...'
 ];
-
+let i=0;
 const terminal = document.getElementById('terminal');
-let i = 0;
+const target = document.getElementById('target');
 
-function typeLine() {
-  if (i < lines.length) {
+function typeLine(){
+  if(i<lines.length){
     terminal.innerHTML += lines[i] + '\n';
-
-    if (i === 2) {
-      document.getElementById('target').style.display = 'block';
-    }
-
     i++;
-    setTimeout(typeLine, 900);
+    if(i===3){
+      target.style.display='block';
+      target.classList.add('blink');
+    }
+    setTimeout(typeLine, 1200);
   } else {
-    terminal.innerHTML += '\n⚠ DEVICE COMPROMISED ⚠\n';
-    terminal.innerHTML += '<span class="blink">Finalizing breach...</span>';
-
-    setTimeout(() => {
-      document.getElementById('final').style.display = 'block';
-    }, 2500);
+    setTimeout(()=>{
+      terminal.innerHTML += '\n😂 You got pranked.';
+      target.style.display='none';
+    },2000);
   }
 }
 
@@ -86,3 +70,4 @@ typeLine();
 </script>
 </body>
 </html>
+
